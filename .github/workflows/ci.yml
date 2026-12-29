@@ -16,8 +16,8 @@ jobs:
       run:
         working-directory: go-js
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version: '1.24'
           # No dependencies, so there is no go.sum to key a cache on
@@ -47,8 +47,8 @@ jobs:
       run:
         working-directory: nodejs-express-js
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: '20'
           cache: npm
@@ -67,10 +67,10 @@ jobs:
       run:
         working-directory: nodejs-express-ts-js
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       # Node 22, not the 20 the JavaScript job uses: the app runs src/server.ts directly and
       # needs the type stripping Node gained in 22.18.
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: '22'
           cache: npm
@@ -94,8 +94,8 @@ jobs:
       run:
         working-directory: php-js
     steps:
-      - uses: actions/checkout@v5
-      - uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.4'
           extensions: curl, openssl, json
@@ -118,8 +118,8 @@ jobs:
       run:
         working-directory: python-flask-js
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
           cache: pip
@@ -141,8 +141,8 @@ jobs:
       run:
         working-directory: ruby-sinatra-js
     steps:
-      - uses: actions/checkout@v5
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: '3.1'
           bundler-cache: true
@@ -165,8 +165,8 @@ jobs:
       run:
         working-directory: java-springboot-js
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21'
@@ -191,17 +191,17 @@ jobs:
       run:
         working-directory: kotlin-ktor-js
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       # gradle-wrapper.jar is the one binary in this repository — Gradle has no script-only
       # wrapper the way Maven does — so its checksum is verified rather than trusted. The
       # distribution the wrapper then fetches is pinned by SHA-256 in gradle-wrapper.properties.
-      - uses: gradle/actions/wrapper-validation@v6
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       # ktlint is the counterpart of gofmt, and `allWarningsAsErrors` in build.gradle.kts is the
       # nearest thing Kotlin has to `go vet`. ./gradlew, so the Gradle version is the committed
@@ -220,11 +220,12 @@ jobs:
       run:
         working-directory: rust-axum-js
     steps:
-      - uses: actions/checkout@v5
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-12-10
         with:
+          toolchain: stable
           components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: rust-axum-js
 
@@ -245,7 +246,7 @@ jobs:
       # and then fails for anyone who took "Rust 1.85 or newer" at its word — which is exactly
       # what a let chain in src/main.rs did until it was found by building the example in a
       # pinned container rather than on a runner.
-      - uses: dtolnay/rust-toolchain@master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master 2026-12-10
         with:
           toolchain: '1.85'
       - run: cargo +1.85 build --release
@@ -257,8 +258,8 @@ jobs:
       run:
         working-directory: dotnet-aspnetcore-js
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: '10.0.x'
           # The app references no package at all, so there is no lock file of its own to key a
@@ -287,13 +288,13 @@ jobs:
       run:
         working-directory: go-react
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: '20'
           cache: yarn
           cache-dependency-path: go-react/web/yarn.lock
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version: '1.24'
           cache: false
@@ -328,8 +329,8 @@ jobs:
       run:
         working-directory: nextjs
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: '20'
           cache: yarn
@@ -351,7 +352,7 @@ jobs:
     name: shared frontend
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
       - name: every copy matches shared/
         run: |
